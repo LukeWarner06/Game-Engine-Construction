@@ -145,6 +145,7 @@
     <ClCompile Include="IMGUI\imgui_tables.cpp" />
     <ClCompile Include="IMGUI\imgui_widgets.cpp" />
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="Rectangle.cpp" />
     <ClCompile Include="RedirectCout.h" />
     <ClCompile Include="TextureManager.cpp" />
   </ItemGroup>
@@ -153,6 +154,7 @@
     <ClInclude Include="DrawRequest.h" />
     <ClInclude Include="ExternalHeaders.h" />
     <ClInclude Include="GraphicsSystem.h" />
+    <ClInclude Include="Rectangle.h" />
     <ClInclude Include="TextureManager.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

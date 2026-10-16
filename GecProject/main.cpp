@@ -36,9 +36,6 @@ int main()
 
     GraphicsSystem graphicsSystem(&window, &textureManager);
 
-    // Sets the framerate to ensure a stable frames per second.
-    window.setFramerateLimit(60);
-
     // Create a simple shape to draw
     sf::CircleShape shape(100.f);
     shape.setFillColor(sf::Color::Green);
@@ -115,7 +112,7 @@ int main()
 
     AnimationClass dinosaurJump(dinosaurJumpTexture, "dinosaur_jump", dinosaurJumpConfig);
 
-    AnimationClass dinosaurDead(dinosaurDeadTexture, "dinosaur_idle", dinosaurDeadConfig);
+    AnimationClass dinosaurDead(dinosaurDeadTexture, "dinosaur_dead", dinosaurDeadConfig);
 
     //Collection of Animations
     // The map groups animation pointers, by name, which allows the active animation to be selected rather easily.

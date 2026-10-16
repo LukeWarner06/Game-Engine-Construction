@@ -52,6 +52,7 @@ AnimationClass::AnimationClass(sf::Texture* texture, int width, int height, Spri
 
 		// The sprite uses the supplied texture and displays the first frame, initially.
 		m_animatedSprite = new sf::Sprite(*m_texture);
+		m_animatedSprite->setScale({ m_dinosaurScale, m_dinosaurScale });
 		m_animatedSprite->setTextureRect(m_animatedRect);
 	}
 }
@@ -115,6 +116,7 @@ AnimationClass::AnimationClass(sf::Texture* texture, std::string textureName, co
 		m_animatedSprite->setTextureRect(m_animatedRect);
 
 		m_animatedSprite->setOrigin(sf::Vector2f({ m_frameWidth / 3.0f, m_frameHeight / 2.0f }));
+		m_animatedSprite->setScale({ m_dinosaurScale, m_dinosaurScale });
 	}
 }
 
@@ -165,6 +167,7 @@ void AnimationClass::NextFrame()
 		break;
 	}
 
+	m_animatedSprite->setScale({ m_dinosaurScale, m_dinosaurScale });
 	m_animatedSprite->setTextureRect(m_animatedRect);
 }
 
@@ -180,6 +183,7 @@ void AnimationClass::update(sf::Time dt)
 	while (m_spriteTimer >= m_frameDuration)
 	{
 		m_spriteTimer -= m_frameDuration;
+		m_animatedSprite->setScale({ m_dinosaurScale, m_dinosaurScale });
 		NextFrame();
 
 		if (!m_looping && m_currentFrame >= m_frameCount - 1)
@@ -196,7 +200,7 @@ void AnimationClass::draw(sf::RenderWindow* window)
 	{
 		return;
 	}
-
+	m_animatedSprite->setScale({ m_dinosaurScale, m_dinosaurScale });
 	window->draw(*m_animatedSprite);
 }
 
@@ -207,6 +211,8 @@ void AnimationClass::ResetFrameCount()
 
 	m_animatedRect.position.x = 0;
 	m_animatedRect.position.y = 0;
+
+	m_animatedSprite->setScale({ m_dinosaurScale, m_dinosaurScale });
 
 	m_animatedSprite->setTextureRect(m_animatedRect);
 }
@@ -219,6 +225,7 @@ void AnimationClass::SetPosition(sf::Vector2f position)
 		return;
 	}
 
+	m_animatedSprite->setScale({ m_dinosaurScale, m_dinosaurScale });
 	m_animatedSprite->setPosition(position);
 }
 
@@ -232,12 +239,12 @@ void AnimationClass::SetFacingDirection(bool facingLeft)
 
 	if (facingLeft)
 	{
-		m_animatedSprite->setScale({ -1, 1 });
+		m_animatedSprite->setScale({ -0.5, 0.5 });
 	}
 
 	else
 	{
-		m_animatedSprite->setScale({ 1, 1 });
+		m_animatedSprite->setScale({ 0.5, 0.5 });
 	}
 }
 

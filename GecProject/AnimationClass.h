@@ -77,4 +77,6 @@ private:
 	bool m_looping = true;
 
 	std::string m_textureName = "";
+
+	float m_dinosaurScale = 0.5f;
 };
